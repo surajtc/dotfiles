@@ -6,8 +6,8 @@
     rust-analyzer
   ];
 
-  # Use the Microsoft Marketplace from VSCodium's Extensions view. Extension
-  # versions are intentionally no longer managed by Home Manager.
+  # Use the Microsoft Marketplace from VSCodium's Extensions view for extensions
+  # that are installed manually. The extensions below remain Nix-managed.
   xdg.configFile."VSCodium/product.json".text = builtins.toJSON {
     extensionsGallery = {
       serviceUrl = "https://marketplace.visualstudio.com/_apis/public/gallery";
@@ -21,19 +21,35 @@
     mutableExtensionsDir = true;
 
     profiles.default = {
-      extensions = with pkgs.vscode-extensions; [
-        # Nixpkgs-managed extensions.
-        pkief.material-icon-theme
-        jnoortheen.nix-ide
-        bradlc.vscode-tailwindcss
-        biomejs.biome
-        esbenp.prettier-vscode
-        formulahendry.auto-close-tag
-        formulahendry.auto-rename-tag
-        ms-python.python
-        golang.go
-        rust-lang.rust-analyzer
-      ];
+      extensions =
+        (with pkgs.vscode-extensions; [
+          pkief.material-icon-theme
+          mkhl.direnv
+          jnoortheen.nix-ide
+          bradlc.vscode-tailwindcss
+          biomejs.biome
+          esbenp.prettier-vscode
+          formulahendry.auto-close-tag
+          formulahendry.auto-rename-tag
+          ms-python.python
+          golang.go
+          rust-lang.rust-analyzer
+        ])
+        ++ [
+          (pkgs.vscode-utils.buildVscodeMarketplaceExtension {
+            mktplcRef = {
+              publisher = "DucPhamNgoc";
+              name = "codevisualizer";
+              version = "1.1.0";
+              hash = "sha256-W1I2HdI/kQwTblnli6pLyJl4NiOzoAhSNKUkouCld34=";
+            };
+            meta = {
+              description = "Interactive code flowcharts and dependency visualization";
+              homepage = "https://github.com/DucPhamNgoc08/CodeVisualizer";
+              license = pkgs.lib.licenses.mit;
+            };
+          })
+        ];
 
       # Install these from the store:
       #   r5n.es-js-snippets
@@ -67,12 +83,12 @@
         "update.mode" = "none";
         "telemetry.telemetryLevel" = "off";
         "workbench.iconTheme" = "material-icon-theme";
-        "window.titleBarStyle" = "custom";
-        "window.controlsStyle" = "hidden";
-        "window.customTitleBarVisibility" = "never";
+        "window.titleBarStyle" = "native";
+        "window.menuBarVisibility" = "toggle";
 
         "editor.autoClosingBrackets" = "always";
         "editor.autoClosingQuotes" = "always";
+        "editor.fontLigatures" = true;
         "editor.bracketPairColorization.enabled" = true;
         "editor.guides.bracketPairs" = true;
         "editor.formatOnSave" = false;

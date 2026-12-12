@@ -60,14 +60,16 @@ Review the changes, format, check, and rebuild before keeping the update.
 
 ## Local Git identity
 
-`modules/home-manager/programs/git.nix` contains a machine-local Git identity
-and is marked `assume-unchanged` in this repository's local Git index so it is
-not included in commits. This index flag is local to this checkout and is not
-shared with other clones. To resume tracking edits to the file, run:
+`modules/home-manager/programs/git.nix` includes `~/.config/git/local.inc` at
+runtime. That file lives outside this repository and holds personal Git identity
+and any folder-specific includes. Keep account details and local folder names in
+that private file rather than in Nix modules. Git reads it directly; Nix never
+needs to copy it into the store.
 
-```bash
-git update-index --no-assume-unchanged modules/home-manager/programs/git.nix
-```
+Git Credential Manager stores HTTPS GitHub credentials in GNOME Keyring. The
+token is entered once at an authentication prompt and is never placed in this
+repository or a Git remote URL. Folder-specific account selection belongs in
+the private Git include files.
 
 ## Garbage collection
 

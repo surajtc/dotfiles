@@ -174,10 +174,12 @@
       };
       focus-ring.enable = false;
       shadow.enable = false;
+      default-column-width.proportion = 3. / 4.;
       preset-column-widths = [
         {proportion = 1. / 3.;}
         {proportion = 1. / 2.;}
-        {proportion = 2. / 3.;}
+        {proportion = 3. / 4.;}
+        {proportion = 1.0;}
       ];
     };
 
@@ -208,6 +210,10 @@
         ];
         open-floating = true;
         border.enable = false;
+      }
+      {
+        matches = [{app-id = "^kitty$";}];
+        default-column-width.proportion = 1. / 3.;
       }
       {
         matches = [{app-id = "brave-browser$";}];

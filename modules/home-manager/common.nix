@@ -65,6 +65,10 @@
   # change. The declarative MIME defaults above are now the source of truth.
   xdg.configFile."mimeapps.list".force = true;
   xdg.dataFile."applications/mimeapps.list".force = true;
+  xdg.configFile."tealdeer/config.toml".text = ''
+    [updates]
+    auto_update = true
+  '';
 
   home.packages = with pkgs; [
     brave
@@ -75,6 +79,11 @@
     fzf
     jq
     tree
+    tealdeer
+    eza
+    bat
+    dust
+    duf
     curl
     wget
     mpv

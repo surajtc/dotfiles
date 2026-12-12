@@ -1,5 +1,6 @@
 {inputs, ...}: {
   xdg.dataFile."noctalia/plugins/niri-displays".source = "${inputs.noctalia-community-plugins}/niri-displays";
+  xdg.dataFile."noctalia/plugins/vpn-manager".source = "${inputs.noctalia-community-plugins}/vpn-manager";
 
   programs.noctalia = {
     enable = true;
@@ -22,6 +23,7 @@
           "network_rx"
           "network"
           "bluetooth"
+          "vpn"
           "volume"
           "brightness"
           "battery"
@@ -49,7 +51,7 @@
         transition_duration = 500;
       };
 
-      plugins.enabled = ["raycursive/niri-displays"];
+      plugins.enabled = ["raycursive/niri-displays" "andrewdems/vpn-manager"];
 
       shell.corner_radius_scale = 0.5;
 
@@ -87,6 +89,7 @@
         show_resolution = false;
         type = "raycursive/niri-displays:bar";
       };
+      widget.vpn.type = "andrewdems/vpn-manager:bar";
       widget."control-center".glyph = "layout-grid";
       widget.media = {
         album_art_only = true;
@@ -103,7 +106,7 @@
       widget.network.show_label = false;
       widget.ram.visualization = "none";
       widget.taskbar = {
-        empty_color = "outline";
+        empty_color = "outline_variant";
         font_scale = 1.42;
         font_weight = 700;
         group_by_workspace = true;
@@ -112,7 +115,7 @@
         icon_scale = 1.15;
         inactive_opacity = 0.7;
         minimal = true;
-        occupied_color = "outline";
+        occupied_color = "outline_variant";
         show_active_indicator = false;
         workspace_group_capsule = false;
         workspace_label_placement = "inside";

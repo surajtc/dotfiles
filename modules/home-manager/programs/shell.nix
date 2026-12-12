@@ -1,8 +1,42 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  diskFunctions = ''
+    # Use the polished tools for the common no-flag forms, while preserving
+    # full GNU option behavior whenever a user supplies extra flags.
+    df() {
+      local -a duf_args=()
+      local arg
+      local use_duf=1
+      for arg in "$@"; do
+        case "$arg" in
+          -h|--human-readable) ;;
+          -*) use_duf=0 ;;
+          *) duf_args+=("$arg") ;;
+        esac
+      done
+      if (( use_duf )); then
+        command duf "''${duf_args[@]}"
+      else
+        command df "$@"
+      fi
+    }
+
+    du() {
+      if (( $# == 0 )); then
+        command dust
+      elif (( $# == 1 )) && [[ "$1" != -* ]]; then
+        command dust "$1"
+      else
+        command du "$@"
+      fi
+    }
+  '';
+in {
   # Shared aliases are available in both Bash and Zsh.
   home.shellAliases = {
     c = "clear";
-    ll = "ls -la";
+    ls = "eza --group-directories-first --icons=auto";
+    cat = "bat --paging=never --style=plain";
+    ll = "eza -la --group-directories-first --icons=auto";
     ee = "tree -L 3";
 
     ga = "git add .";
@@ -29,6 +63,7 @@
       export HISTSIZE=10000
       export HISTFILESIZE=20000
       shopt -s histappend cmdhist lithist
+      ${diskFunctions}
     '';
   };
 
@@ -44,7 +79,10 @@
     historySubstringSearch.enable = true;
     defaultKeymap = "emacs";
     cdpath = ["$HOME/Documents" "$HOME/Documents/CodeBase"];
-    initContent = "fastfetch";
+    initContent = ''
+      fastfetch
+      ${diskFunctions}
+    '';
   };
 
   programs.worktrunk = {

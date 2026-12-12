@@ -21,6 +21,7 @@
           bun
           python314
           uv
+          ffmpeg
           gcc
           go
           gopls
@@ -32,11 +33,16 @@
           cargo
           rustfmt
           clippy
+          vulkan-loader
           wasm-pack
           wasm-bindgen-cli
           lld
           watchexec
         ];
+
+        shellHook = ''
+          export LD_LIBRARY_PATH="${pkgs.lib.makeLibraryPath [pkgs.vulkan-loader]}''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+        '';
       };
     });
   };

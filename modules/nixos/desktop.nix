@@ -21,6 +21,7 @@
 
   environment.systemPackages = with pkgs; [
     nautilus
+    xwayland-satellite
     file-roller
     sushi
     loupe

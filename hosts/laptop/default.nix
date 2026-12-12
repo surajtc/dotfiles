@@ -12,6 +12,7 @@
     ../../modules/nixos/icons.nix
     ../../modules/nixos/audio.nix
     ../../modules/nixos/development.nix
+    ../../modules/nixos/vpn.nix
   ];
 
   networking.hostName = hostVars.hostName;
