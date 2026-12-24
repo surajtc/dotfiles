@@ -21,6 +21,8 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  services.power-profiles-daemon.enable = true;
+
   # Dell XPS: Intel iGPU + NVIDIA dGPU with PRIME offload.
   services.xserver.videoDrivers = ["modesetting" "nvidia"];
   hardware.nvidia = {

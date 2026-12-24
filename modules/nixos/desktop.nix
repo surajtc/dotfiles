@@ -42,7 +42,6 @@
     powerOnBoot = true;
   };
   services.upower.enable = true;
-  services.power-profiles-daemon.enable = true;
   services.thermald.enable = true;
 
   hardware.graphics.enable = true;

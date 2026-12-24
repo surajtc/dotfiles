@@ -21,6 +21,12 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
+  powerManagement.cpuFreqGovernor = "performance";
+  zramSwap.enable = true;
+  services.fwupd.enable = true;
+  virtualisation.docker.enableOnBoot = false;
+  systemd.services.NetworkManager-wait-online.enable = false;
+
   # HP EliteDesk 800 (i7-9700): Intel UHD 630 only, no discrete GPU.
   services.xserver.videoDrivers = ["modesetting"];
   hardware.enableRedistributableFirmware = true;

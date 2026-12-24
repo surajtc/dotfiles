@@ -3,3 +3,6 @@ vars.nix
 !users/admin/vars.nix
 result
 result-*
+
+# Local working notes (not committed)
+/agents/

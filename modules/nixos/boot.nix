@@ -12,4 +12,5 @@
   # Skip the systemd-boot menu during normal boots. Hold a key while booting
   # to access the boot menu and previous generations for recovery.
   boot.loader.timeout = 0;
+  boot.loader.systemd-boot.configurationLimit = 10;
 }

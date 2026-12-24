@@ -72,6 +72,7 @@
 
   home.packages = with pkgs; [
     brave
+    firefox
     fastfetch
     btop
     ripgrep

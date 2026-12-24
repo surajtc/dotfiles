@@ -6,7 +6,6 @@
     graphify
     neovim
     chromium
-    firefox
     pciutils
     mesa-demos
     vulkan-tools
@@ -14,5 +13,4 @@
     procps
     psmisc
   ];
-
 }
