@@ -63,30 +63,39 @@
     nixpkgs,
     home-manager,
     ...
-  }: {
+  }: let
+    # Every host shares the same NixOS modules and Home Manager user; only the
+    # directory under hosts/ (hardware, GPU, hostname) differs.
+    mkHost = hostDir: let
+      hostVars = import ./hosts/${hostDir}/vars.nix;
+    in
+      nixpkgs.lib.nixosSystem {
+        system = hostVars.system;
+        specialArgs = {inherit inputs hostVars;};
+        modules = [
+          ./hosts/${hostDir}
+          inputs.niri.nixosModules.niri
+          home-manager.nixosModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.backupFileExtension = "backup";
+            home-manager.extraSpecialArgs = {
+              inherit inputs hostVars;
+              userVars = import ./users/admin/vars.nix;
+            };
+            home-manager.users.admin = import ./users/admin/home.nix;
+          }
+        ];
+      };
+  in {
     formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
 
-    nixosConfigurations.machine = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      specialArgs = {
-        inherit inputs;
-        hostVars = import ./hosts/laptop/vars.nix;
-      };
-      modules = [
-        ./hosts/laptop
-        inputs.niri.nixosModules.niri
-        home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.backupFileExtension = "backup";
-          home-manager.extraSpecialArgs = {
-            inherit inputs;
-            userVars = import ./users/admin/vars.nix;
-          };
-          home-manager.users.admin = import ./users/admin/home.nix;
-        }
-      ];
+    # Attribute names match each host's networking.hostName, so
+    # `nixos-rebuild --flake /etc/dotfiles` picks the right one automatically.
+    nixosConfigurations = {
+      machine = mkHost "laptop"; # Dell XPS
+      tinypc = mkHost "tinypc"; # HP EliteDesk 800, i7-9700
     };
   };
 }

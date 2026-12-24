@@ -1,6 +1,11 @@
 # NixOS configuration
 
-This is the NixOS and Home Manager configuration for the `machine` host.
+NixOS and Home Manager configuration shared by two hosts:
+
+- `machine` — Dell XPS laptop (`hosts/laptop/`, Intel + NVIDIA PRIME)
+- `tinypc` — HP EliteDesk 800, i7-9700 (`hosts/tinypc/`, Intel iGPU)
+
+The window manager, shell, editors, and agents are shared modules; only `hosts/<name>/` differs.
 The `dotfiles-old/` directory is kept only as a reference for the previous setup.
 
 ## Common commands
@@ -20,13 +25,13 @@ nix flake check /etc/dotfiles
 Build the system first:
 
 ```bash
-nix build /etc/dotfiles#nixosConfigurations.machine.config.system.build.toplevel
+nix build /etc/dotfiles#nixosConfigurations.$(hostname).config.system.build.toplevel
 ```
 
 Apply the configuration:
 
 ```bash
-sudo nixos-rebuild switch --flake /etc/dotfiles#machine
+sudo nixos-rebuild switch --flake /etc/dotfiles  # picks the config named after $(hostname)
 ```
 
 The shell alias `nix-rebuild` runs the same rebuild command. `nix-format` runs
@@ -83,8 +88,8 @@ This removes old generations and may remove the easiest local rollback paths.
 
 ## Repository layout
 
-- `flake.nix` and `flake.lock` define inputs and the `machine` system.
-- `hosts/laptop/` contains host-specific settings and hardware configuration.
+- `flake.nix` and `flake.lock` define inputs and one system per host via `mkHost`.
+- `hosts/<name>/` contains host-specific settings (GPU, hostname) and hardware configuration. To add a host, copy a host directory, drop in its `nixos-generate-config` output, and add it to `nixosConfigurations`.
 - `users/admin/` contains the Home Manager entry point and user variables.
 - `modules/nixos/` contains system-level modules.
 - `modules/home-manager/` contains user, desktop, and program modules.
